@@ -40,7 +40,7 @@ export class MainLayoutComponent {
       ['/admin/horarios', 'Horarios', 'Bloques de clase, aulas y validación de empalmes.'],
       ['/admin/cargas', 'Cargas académicas', 'Inscripción de alumnos a grupos.'],
       ['/admin/calificaciones', 'Calificaciones', 'Captura y seguimiento de resultados.'],
-      ['/admin/edificios', 'Edificios', 'Infraestructura y capacidad instalada.'],
+      ['/admin/aulas', 'Aulas', 'Espacios físicos, tipo y capacidad.'],
       ['/admin/areas', 'Áreas', 'Áreas de adscripción del personal.'],
       ['/admin/historial-docente', 'Historial docente', 'Trayectoria laboral y estatus del personal.'],
       ['/admin/usuarios', 'Usuarios', 'Accesos, roles y credenciales del sistema.'],

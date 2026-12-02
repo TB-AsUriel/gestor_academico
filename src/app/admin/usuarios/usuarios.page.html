@@ -32,11 +32,6 @@
       <span>Actualizar</span>
     </button>
 
-    <button type="button" class="btn btn-secondary" (click)="alternarContrasenas()">
-      <ion-icon [name]="mostrarContrasenas() ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true"></ion-icon>
-      <span>{{ mostrarContrasenas() ? 'Ocultar contraseñas' : 'Mostrar contraseñas' }}</span>
-    </button>
-
     <button type="button" class="btn btn-primary" (click)="nuevo()">
       <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
       <span>Nuevo usuario</span>
@@ -173,7 +168,6 @@
             <th>Nombre</th>
             <th>Rol</th>
             <th>Referencia</th>
-            <th>Contraseña</th>
             <th>Activo</th>
             <th>Creado</th>
             <th class="actions-col">Acciones</th>
@@ -183,7 +177,7 @@
           @if (loading()) {
             @for (item of [1, 2, 3, 4]; track item) {
               <tr>
-                @for (col of [1, 2, 3, 4, 5, 6, 7, 8]; track col) {
+                @for (col of [1, 2, 3, 4, 5, 6, 7]; track col) {
                   <td><div class="skeleton cell-skeleton"></div></td>
                 }
               </tr>
@@ -195,13 +189,6 @@
                 <td>{{ usuario.nombre }}</td>
                 <td><span class="badge badge-primary">{{ usuario.rol }}</span></td>
                 <td>{{ referencia(usuario) }}</td>
-                <td>
-                  @if (mostrarContrasenas()) {
-                    <span class="password-cell" [class.muted]="!usuario.contrasena">{{ contrasenaDe(usuario) }}</span>
-                  } @else {
-                    <span class="password-cell muted">••••••••</span>
-                  }
-                </td>
                 <td>
                   <span class="badge" [class.badge-success]="estaActivo(usuario)" [class.badge-danger]="!estaActivo(usuario)">
                     {{ estaActivo(usuario) ? 'Sí' : 'No' }}

@@ -129,12 +129,19 @@ export interface Alumno extends DatosPersonales {
   nombre_completo?: string;
 }
 
+export interface Aula {
+  no_aula: number;
+  nombre_aula: string;
+  tipo: 'salon' | 'laboratorio' | 'auditorio' | string;
+  capacidad: NumeroLike;
+}
+
 export interface Edificio {
   no_edificio: number;
   nombre_edificio: string;
-  laboratorio: string;
-  salon: string;
-  auditorio: string;
+  laboratorio?: string;
+  salon?: string;
+  auditorio?: string;
   capacidad: NumeroLike;
 }
 
@@ -159,6 +166,7 @@ export interface Grupo {
 
 export interface HorarioAdmin {
   id_horario: number;
+  id_horario_materia?: number;
   clave_grupo?: NumeroLike;
   numero_control?: NumeroLike;
   matricula_trabajador?: NumeroLike;
@@ -171,7 +179,8 @@ export interface HorarioAdmin {
   hora_inicio: string;
   hora_fin: string;
   salon: string;
-  no_edificio: number;
+  no_edificio?: number | null;
+  no_aula?: number | null;
   nombre_edificio?: string;
 }
 

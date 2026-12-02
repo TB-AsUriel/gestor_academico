@@ -52,10 +52,19 @@ export class MiPerfilPage implements OnInit {
     });
   }
 
+  setTelefono(valor: string): void {
+    this.telefono.set(valor.replace(/\D/g, '').slice(0, 10));
+  }
+
   guardar(): void {
+    const telefono = this.telefono().trim();
+    if (!/^\d{10}$/.test(telefono)) {
+      void this.mostrarToast('El teléfono debe contener exactamente 10 dígitos numéricos.', 'danger');
+      return;
+    }
     this.guardando.set(true);
     this.api.actualizarDocenteInfo({
-      telefono: this.telefono().trim(),
+      telefono,
       calle: this.calle().trim(),
       colonia: this.colonia().trim(),
       no_exterior: this.noExterior().trim() || null,

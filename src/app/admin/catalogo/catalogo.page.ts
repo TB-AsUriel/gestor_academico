@@ -137,7 +137,12 @@ export class CatalogoPage {
   }
 
   setValor(key: string, valor: unknown): void {
-    this.valores.update((actual) => ({ ...actual, [key]: valor }));
+    const campo = this.config()?.campos.find((c) => c.key === key);
+    let siguiente = valor;
+    if (campo?.soloDigitos && typeof siguiente === 'string') {
+      siguiente = siguiente.replace(/\D/g, '').slice(0, campo.maxlength ?? siguiente.length);
+    }
+    this.valores.update((actual) => ({ ...actual, [key]: siguiente }));
   }
 
   nuevo(): void {
@@ -205,6 +210,11 @@ export class CatalogoPage {
 
       if (campo.required && (valor === '' || valor === null || valor === undefined)) {
         void this.mostrarToast(`Completa el campo “${campo.label}”.`, 'warning');
+        return;
+      }
+
+      if (campo.pattern && typeof valor === 'string' && !new RegExp(campo.pattern).test(valor)) {
+        void this.mostrarToast(campo.patternMessage || `El campo “${campo.label}” no tiene un formato válido.`, 'warning');
         return;
       }
 

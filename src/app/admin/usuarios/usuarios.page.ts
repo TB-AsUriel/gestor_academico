@@ -41,7 +41,6 @@ export class UsuariosPage implements OnInit {
   readonly busqueda = signal('');
   readonly formOpen = signal(false);
   readonly editando = signal(false);
-  readonly mostrarContrasenas = signal(true);
   readonly mostrarContraFormulario = signal(false);
   readonly valores = signal<UsuarioFormulario>(this.valoresIniciales());
 
@@ -123,10 +122,6 @@ export class UsuariosPage implements OnInit {
     this.editando.set(false);
     this.mostrarContraFormulario.set(false);
     this.valores.set(this.valoresIniciales());
-  }
-
-  alternarContrasenas(): void {
-    this.mostrarContrasenas.update((visible) => !visible);
   }
 
   alternarContraFormulario(): void {
@@ -224,10 +219,6 @@ export class UsuariosPage implements OnInit {
 
   estaActivo(usuario: UsuarioAdmin): boolean {
     return Number(usuario.activo) === 1;
-  }
-
-  contrasenaDe(usuario: UsuarioAdmin): string {
-    return usuario.contrasena || 'No disponible';
   }
 
   fecha(valor?: string | null): string {

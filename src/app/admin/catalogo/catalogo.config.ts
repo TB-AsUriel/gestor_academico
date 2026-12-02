@@ -24,6 +24,11 @@ export interface CampoCatalogo {
   min?: number;
   max?: number;
   step?: number;
+  maxlength?: number;
+  pattern?: string;
+  patternMessage?: string;
+  inputmode?: string;
+  soloDigitos?: boolean;
   options?: OpcionCatalogo[];
   optionsFrom?: string;
   optionValue?: string;
@@ -50,18 +55,12 @@ export interface CatalogoConfig {
   singular: string;
 }
 
-const SI_NO: OpcionCatalogo[] = [
-  { value: 'SI', label: 'Sí' },
-  { value: 'NO', label: 'No' }
-];
-
-const DIAS: OpcionCatalogo[] = [
-  { value: 'LUN', label: 'Lunes' },
-  { value: 'MAR', label: 'Martes' },
-  { value: 'MIE', label: 'Miércoles' },
-  { value: 'JUE', label: 'Jueves' },
-  { value: 'VIE', label: 'Viernes' },
-  { value: 'SAB', label: 'Sábado' }
+const COMBOS_DIAS: OpcionCatalogo[] = [
+  { value: 'L,Mr,V', label: 'Lunes, Miércoles y Viernes' },
+  { value: 'M,J,V', label: 'Martes, Jueves y Viernes' },
+  { value: 'L,Mr', label: 'Lunes y Miércoles' },
+  { value: 'M,J', label: 'Martes y Jueves' },
+  { value: 'S', label: 'Sábado' }
 ];
 
 const nombreCompleto = (fila: Record<string, any>): string => {
@@ -184,7 +183,7 @@ export const CATALOGOS: Record<string, CatalogoConfig> = {
         ]
       },
             { key: 'correo_institucional', label: 'Correo institucional', type: 'email', required: true },
-      { key: 'telefono', label: 'Telefono', type: 'tel', required: true },
+      { key: 'telefono', label: 'Teléfono', type: 'tel', required: true, maxlength: 10, pattern: '^[0-9]{10}$', patternMessage: 'El teléfono debe contener exactamente 10 dígitos numéricos.', inputmode: 'numeric', soloDigitos: true },
       { key: 'calle', label: 'Calle', type: 'text', required: true },
       { key: 'colonia', label: 'Colonia', type: 'text', required: true },
       { key: 'no_exterior', label: 'No. exterior', type: 'text' },
@@ -248,7 +247,7 @@ export const CATALOGOS: Record<string, CatalogoConfig> = {
       },
       { key: 'fecha_nacimiento', label: 'Fecha de nacimiento', type: 'date', required: true },
             { key: 'correo_institucional', label: 'Correo institucional', type: 'email', required: true },
-      { key: 'telefono', label: 'Telefono', type: 'tel', required: true },
+      { key: 'telefono', label: 'Teléfono', type: 'tel', required: true, maxlength: 10, pattern: '^[0-9]{10}$', patternMessage: 'El teléfono debe contener exactamente 10 dígitos numéricos.', inputmode: 'numeric', soloDigitos: true },
       { key: 'calle', label: 'Calle', type: 'text', required: true },
       { key: 'colonia', label: 'Colonia', type: 'text', required: true },
       { key: 'no_exterior', label: 'No. exterior', type: 'text' },
@@ -258,33 +257,40 @@ export const CATALOGOS: Record<string, CatalogoConfig> = {
       { key: 'estado', label: 'Estado', type: 'text', required: true }
     ]
   },
-  edificios: {
-    titulo: 'Edificios',
-    descripcion: 'Infraestructura y capacidad.',
-    endpoint: 'edificios',
-    pk: 'no_edificio',
+  aulas: {
+    titulo: 'Aulas',
+    descripcion: 'Espacios físicos, tipo y capacidad.',
+    endpoint: 'aulas',
+    pk: 'no_aula',
     auto: true,
-    singular: 'edificio',
+    singular: 'aula',
     columnas: [
-      { key: 'no_edificio', label: 'No.' },
-      { key: 'nombre_edificio', label: 'Edificio' },
-      { key: 'laboratorio', label: 'Laboratorio' },
-      { key: 'salon', label: 'Salones' },
-      { key: 'auditorio', label: 'Auditorio' },
+      { key: 'no_aula', label: 'No.' },
+      { key: 'nombre_aula', label: 'Aula' },
+      { key: 'tipo', label: 'Tipo' },
       { key: 'capacidad', label: 'Capacidad' }
     ],
     campos: [
-      { key: 'no_edificio', label: 'Número de edificio', type: 'number', hideOnCreate: true, hideOnEdit: true, min: 1 },
-      { key: 'nombre_edificio', label: 'Nombre', type: 'text', required: true },
-      { key: 'laboratorio', label: '¿Tiene laboratorio?', type: 'select', required: true, defaultValue: 'NO', options: SI_NO },
-      { key: 'salon', label: '¿Tiene salones?', type: 'select', required: true, defaultValue: 'SI', options: SI_NO },
-      { key: 'auditorio', label: '¿Tiene auditorio?', type: 'select', required: true, defaultValue: 'NO', options: SI_NO },
-      { key: 'capacidad', label: 'Capacidad total', type: 'number', required: true, min: 1 }
+      { key: 'no_aula', label: 'Número de aula', type: 'number', hideOnCreate: true, hideOnEdit: true, min: 1 },
+      { key: 'nombre_aula', label: 'Nombre', type: 'text', required: true },
+      {
+        key: 'tipo',
+        label: 'Tipo',
+        type: 'select',
+        required: true,
+        defaultValue: 'salon',
+        options: [
+          { value: 'salon', label: 'Salón' },
+          { value: 'laboratorio', label: 'Laboratorio' },
+          { value: 'auditorio', label: 'Auditorio' }
+        ]
+      },
+      { key: 'capacidad', label: 'Capacidad', type: 'number', required: true, min: 1 }
     ]
   },
   grupos: {
     titulo: 'Grupos',
-    descripcion: 'Grupos por materia, docente, edificio y cupo.',
+    descripcion: 'Grupos por materia, docente y cupo.',
     endpoint: 'grupos',
     pk: 'clave_grupo',
     auto: true,
@@ -293,7 +299,6 @@ export const CATALOGOS: Record<string, CatalogoConfig> = {
       { key: 'clave_grupo', label: 'Grupo' },
       { key: 'nombre_materia', label: 'Materia' },
       { key: 'nombre_docente', label: 'Docente', format: (f) => texto(f, 'nombre_docente') || '—' },
-      { key: 'nombre_edificio', label: 'Edificio', format: (f) => texto(f, 'nombre_edificio') || '—' },
       { key: 'cupo', label: 'Cupo' },
       { key: 'inscritos', label: 'Inscritos', format: (f) => texto(f, 'inscritos') || '0' }
     ],
@@ -317,79 +322,52 @@ export const CATALOGOS: Record<string, CatalogoConfig> = {
         optionValue: 'matricula_trabajador',
         optionLabel: nombreCompleto
       },
-      {
-        key: 'no_edificio',
-        label: 'Edificio',
-        type: 'select',
-        required: true,
-        optionsFrom: 'edificios',
-        optionValue: 'no_edificio',
-        optionLabel: (f) => `${f['no_edificio']} - ${f['nombre_edificio']}`
-      },
       { key: 'cupo', label: 'Cupo', type: 'number', required: true, min: 1, defaultValue: 30 }
     ]
   },
   horarios: {
     titulo: 'Horarios',
-    descripcion: 'Bloques de horario (docente/alumno/materia/edificio).',
+    descripcion: 'Bloques de clase por grupo y aula.',
     endpoint: 'horarios',
     pk: 'id_horario',
     auto: true,
     singular: 'horario',
     columnas: [
       { key: 'id_horario', label: 'ID' },
-      { key: 'nombre_dia', label: 'Día' },
+      { key: 'nombre_dia', label: 'Días' },
       { key: 'hora_inicio', label: 'Inicio' },
       { key: 'hora_fin', label: 'Fin' },
       { key: 'nombre_materia', label: 'Materia' },
       { key: 'nombre_docente', label: 'Docente', format: (f) => texto(f, 'nombre_docente') || '—' },
       { key: 'salon', label: 'Salón' },
-      { key: 'nombre_edificio', label: 'Edificio' }
+      { key: 'nombre_edificio', label: 'Aula' }
     ],
     campos: [
       { key: 'id_horario', label: 'ID', type: 'number', hideOnCreate: true, hideOnEdit: true },
       {
-        key: 'clave_materia',
-        label: 'Materia',
+        key: 'clave_grupo',
+        label: 'Grupo',
         type: 'select',
         required: true,
-        optionsFrom: 'materias',
-        optionValue: 'clave_materia',
-        optionLabel: (f) => `${f['clave_materia']} - ${f['nombre_materia']}`
-      },
-      {
-        key: 'matricula_trabajador',
-        label: 'Docente',
-        type: 'select',
-        required: true,
-        optionsFrom: 'docentes',
-        optionValue: 'matricula_trabajador',
-        optionLabel: nombreCompleto
-      },
-      {
-        key: 'numero_control',
-        label: 'Alumno',
-        type: 'select',
-        required: true,
-        optionsFrom: 'alumnos',
-        optionValue: 'numero_control',
-        optionLabel: (f) => `${f['numero_control']} - ${nombreCompleto(f)}`
+        optionsFrom: 'grupos',
+        optionValue: 'clave_grupo',
+        optionLabel: (f) => `${f['clave_grupo']} - ${f['nombre_materia']} (${f['nombre_docente'] ?? 'sin docente'})`
       },
       {
         key: 'no_edificio',
-        label: 'Edificio',
+        label: 'Aula',
         type: 'select',
         required: true,
-        optionsFrom: 'edificios',
-        optionValue: 'no_edificio',
-        optionLabel: (f) => `${f['no_edificio']} - ${f['nombre_edificio']}`
+        optionsFrom: 'aulas',
+        optionValue: 'no_aula',
+        optionLabel: (f) => `${f['no_aula']} - ${f['nombre_aula']}`
       },
       { key: 'salon', label: 'Salón', type: 'text', required: true },
-      { key: 'dia_semana', label: 'Día', type: 'select', required: true, defaultValue: 'LUN', options: DIAS },
+      { key: 'dia_semana', label: 'Días de clase', type: 'select', required: true, defaultValue: 'L,Mr,V', options: COMBOS_DIAS },
       { key: 'hora_inicio', label: 'Hora de inicio', type: 'time', required: true },
       { key: 'hora_fin', label: 'Hora de fin', type: 'time', required: true }
     ]
   }
 };
 
-export const CATALOGOS_OPCIONES = ['carreras', 'materias', 'alumnos', 'docentes', 'edificios', 'grupos', 'areas'];
+export const CATALOGOS_OPCIONES = ['carreras', 'materias', 'alumnos', 'docentes', 'aulas', 'grupos', 'areas'];

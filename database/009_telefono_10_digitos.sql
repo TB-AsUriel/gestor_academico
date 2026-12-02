@@ -1,0 +1,19 @@
+UPDATE DATOS_PERSONALES_ALUMNOS
+SET Uk_telefono = '0000000000'
+WHERE Uk_Fk_numero_control = 26000006
+  AND Uk_telefono = '22231487';
+
+UPDATE DATOS_PERSONALES_DOCENTES
+SET Uk_telefono = '0000000000'
+WHERE Uk_Fk_matricula_trabajador = 1007
+  AND Uk_telefono = '12342345';
+
+ALTER TABLE DATOS_PERSONALES_ALUMNOS
+  MODIFY Uk_telefono VARCHAR(10) NOT NULL,
+  ADD CONSTRAINT chk_dpa_telefono_10_digitos
+    CHECK (Uk_telefono REGEXP '^[0-9]{10}$');
+
+ALTER TABLE DATOS_PERSONALES_DOCENTES
+  MODIFY Uk_telefono VARCHAR(10) NOT NULL,
+  ADD CONSTRAINT chk_dpd_telefono_10_digitos
+    CHECK (Uk_telefono REGEXP '^[0-9]{10}$');
